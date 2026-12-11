@@ -333,6 +333,91 @@ body::before {
   box-shadow: inset 0 0 18px #0a1a0c;
 }
 
+.track.starting {
+  box-shadow: inset 0 0 18px #0a1a0c, 0 0 0 2px #e5d29566;
+}
+
+.track.started {
+  animation: startFlash 0.72s ease-out;
+}
+
+.start-effect {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: #f8e8b2;
+  text-align: center;
+  text-shadow: 0 2px 10px #10271e;
+  opacity: 0;
+}
+
+.track.starting .start-effect,
+.track.started .start-effect {
+  opacity: 1;
+}
+
+.start-effect::before,
+.start-effect::after {
+  content: '';
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 2px solid #f3d987;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.track.started .start-effect::before {
+  animation: startRipple 0.72s ease-out;
+}
+
+.track.started .start-effect::after {
+  animation: startRipple 0.72s 0.14s ease-out;
+}
+
+.ready-label,
+.go-label {
+  position: relative;
+  z-index: 1;
+  font: 900 30px 'DM Serif Display', serif;
+  letter-spacing: 0.16em;
+}
+
+.track.started .ready-label {
+  display: none;
+}
+
+.go-label {
+  display: none;
+  color: #fff3c7;
+  transform: scale(1.15);
+}
+
+.track.started .go-label {
+  display: block;
+  animation: goPop 0.45s ease-out;
+}
+
+@keyframes startFlash {
+  0% { filter: brightness(1); }
+  24% { filter: brightness(1.65); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes startRipple {
+  0% { opacity: 0.9; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(4.5); }
+}
+
+@keyframes goPop {
+  0% { opacity: 0; transform: scale(0.65); }
+  65% { opacity: 1; transform: scale(1.25); }
+  100% { transform: scale(1.15); }
+}
+
 .track::before {
   content: '';
   position: absolute;

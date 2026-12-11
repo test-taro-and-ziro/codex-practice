@@ -46,6 +46,7 @@ let selectedRaceMeters = 1200;
 let selectedHorse = null;
 let racing = false;
 let celebrating = false;
+let startSequenceTimeout = null;
 let startOffset = Math.PI;
 let goalOffset = Math.PI;
 
@@ -103,6 +104,10 @@ function buildTrack() {
   track.innerHTML = `
     <div class="race-marker start-marker">START</div>
     <div class="race-marker goal-marker">GOAL</div>
+    <div class="start-effect" aria-hidden="true">
+      <span class="ready-label">READY</span>
+      <strong class="go-label">GO!</strong>
+    </div>
     ${horses
       .map(
         (horse, index) => `
@@ -211,30 +216,44 @@ function runRace() {
 
   const scores = horses.map(getCourseStrength);
   const progress = [0, 0.002, 0.004, 0.006];
-  const startTime = performance.now();
   const totalTime = 14000 * targetLaps;
   const message = document.getElementById('raceMessage');
+  const startDelay = 2200;
 
-  const tick = now => {
-    const elapsed = now - startTime;
-    const ratio = elapsed / totalTime;
+  // 馬をゲートに並べてから少し待ち、スタート演出の後に走り始める。
+  placeRunners(progress);
+  raceButton.disabled = true;
+  message.textContent = '出走準備中…';
+  track.classList.add('starting');
 
-    horses.forEach((horse, index) => {
-      const wobble = Math.sin(elapsed / 400 + index) * 0.0015;
-      progress[index] = ratio * scores[index] * targetLaps + wobble * ratio;
-    });
+  startSequenceTimeout = window.setTimeout(() => {
+    startSequenceTimeout = null;
+    track.classList.remove('starting');
+    track.classList.add('started');
+    message.textContent = 'スタート！';
 
-    placeRunners(progress);
+    const startTime = performance.now();
+    const tick = now => {
+      const elapsed = now - startTime;
+      const ratio = elapsed / totalTime;
 
-    if (Math.max(...progress) < targetLaps) {
-      updateCommentary(progress, ratio, message);
-      requestAnimationFrame(tick);
-    } else {
-      finishRace(scores, progress);
-    }
-  };
+      horses.forEach((horse, index) => {
+        const wobble = Math.sin(elapsed / 400 + index) * 0.0015;
+        progress[index] = ratio * scores[index] * targetLaps + wobble * ratio;
+      });
 
-  requestAnimationFrame(tick);
+      placeRunners(progress);
+
+      if (Math.max(...progress) < targetLaps) {
+        updateCommentary(progress, ratio, message);
+        requestAnimationFrame(tick);
+      } else {
+        finishRace(scores, progress);
+      }
+    };
+
+    requestAnimationFrame(tick);
+  }, startDelay);
 }
 
 function finishRace(scores, finishProgress) {
@@ -268,6 +287,10 @@ raceButton.addEventListener('click', runRace);
 
 document.getElementById('againButton').addEventListener('click', () => {
   celebrating = false;
+  if (startSequenceTimeout !== null) {
+    window.clearTimeout(startSequenceTimeout);
+    startSequenceTimeout = null;
+  }
   racePanel.classList.add('hidden');
   document.getElementById('setupPanel').classList.remove('hidden');
   selectedHorse = null;
