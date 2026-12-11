@@ -3,37 +3,83 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello Codex</title>
-    <style>
-      :root {
-        font-family: Arial, sans-serif;
-      }
-
-      body {
-        display: grid;
-        min-height: 100vh;
-        margin: 0;
-        place-items: center;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(3rem, 10vw, 7rem);
-      }
-
-      button {
-        display: block;
-        margin: 1.5rem auto 0;
-        padding: 0.75rem 1.5rem;
-        font-size: 1rem;
-        cursor: pointer;
-      }
-    </style>
+    <meta name="theme-color" content="#17352d" />
+    <title>駿馬予想 - 四頭立て自動競馬</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+JP:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main>
-      <h1>Hello Codex</h1>
-      <button type="button">Click me</button>
-    </main>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="logo">
+          <span>SHUNBA</span>
+          <small>RACE FORECAST</small>
+        </div>
+        <div class="season">SPRING MEETING <b>2024</b></div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow">AUTOMATIC HORSE RACING</p>
+            <p class="lead">
+              4頭の個性派ホースが挑む、運命の一戦。<br />
+              距離と作戦を読み、勝者を見抜こう。
+            </p>
+          </div>
+          <div class="hero-badge">
+            <strong>RACE<br />01</strong>
+            <span>THE<br />PREDICTION</span>
+          </div>
+        </section>
+
+        <section id="setupPanel" class="setup-panel">
+          <div class="section-heading horses-heading">
+            <div>
+              <h2>勝ち馬を予想する</h2>
+            </div>
+            <span class="selected-distance" id="selectedDistance">レース距離：ランダム</span>
+          </div>
+
+          <div id="horseCards" class="horse-cards"></div>
+
+          <button id="raceButton" class="race-button" type="button" disabled>
+            予想を確定してレース開始 <span>→</span>
+          </button>
+        </section>
+
+        <section id="racePanel" class="race-panel hidden">
+          <div class="race-header">
+            <div>
+              <p class="eyebrow">LIVE RACE</p>
+              <h2 id="raceTitle">今回のレース距離：—</h2>
+            </div>
+            <div id="raceMessage" class="race-message">各馬、ゲートイン完了。</div>
+          </div>
+
+          <div class="track" id="track">
+            <div id="resultPanel" class="result-panel hidden">
+              <p class="eyebrow">RESULT</p>
+              <h2>WINNER <span id="winnerName">—</span></h2>
+              <p id="resultText"></p>
+              <button id="againButton" class="again-button" type="button">
+                もう一度予想する
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        SHUNBA RACE FORECAST <span>•</span> 運と読みが交差する、四頭の物語
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
   </body>
 </html>

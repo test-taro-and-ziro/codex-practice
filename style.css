@@ -1,0 +1,555 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+JP:wght@500;700;900&display=swap');
+
+:root {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #f6f2e9;
+  background: #10231f;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at 20% 0%, #2a4c40 0, #17352d 33%, #0d211c 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: linear-gradient(90deg, #fff 1px, transparent 1px),
+    linear-gradient(#fff 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(#000, transparent 75%);
+}
+
+.app-shell {
+  width: min(1040px, calc(100% - 36px));
+  margin: auto;
+  padding: 30px 0 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d6c59d33;
+}
+
+.logo {
+  color: #dbc894;
+  font: 26px 'DM Serif Display', serif;
+  line-height: 0.8;
+  letter-spacing: 0.06em;
+}
+
+.logo small {
+  display: block;
+  margin-top: 8px;
+  color: #a6b9a6;
+  font: 700 8px 'Noto Sans JP', sans-serif;
+  letter-spacing: 0.3em;
+}
+
+.season {
+  color: #a9c1ae;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.season b {
+  margin-left: 8px;
+  color: #dfc98c;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 65px 22px 52px;
+}
+
+.eyebrow,
+.step {
+  color: #d9bf7f;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+}
+
+.hero h1 {
+  margin: 13px 0 15px;
+  color: #f5e9c7;
+  font: 72px/1 'DM Serif Display', serif;
+  letter-spacing: 0.03em;
+}
+
+.lead {
+  color: #bfd0c2;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  color: #b8cab9;
+  border: 1px solid #d6c58a55;
+  transform: rotate(5deg);
+}
+
+.hero-badge strong {
+  color: #e2c987;
+  font: 25px/1.05 'DM Serif Display', serif;
+}
+
+.hero-badge span {
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: 0.2em;
+}
+
+.setup-panel,
+.race-panel {
+  padding: 30px;
+  border: 1px solid #d5c59644;
+  border-radius: 3px;
+  background: #0e211dcc;
+  box-shadow: 0 20px 50px #06120e44;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #d5c59633;
+}
+
+.section-heading h2 {
+  margin: 7px 0 0;
+  color: #f0e5c4;
+  font: 26px 'DM Serif Display', serif;
+}
+
+.race-status {
+  color: #82ce9e;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.venue-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 10px 14px;
+  color: #b7cbb9;
+  font-size: 10px;
+  border-left: 3px solid #d9bf7f;
+  background: #18372a88;
+}
+
+.venue-note span {
+  color: #d9bf7f;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.venue-note strong {
+  color: #f1e5c4;
+  font: 16px 'DM Serif Display', serif;
+}
+
+.venue-note small {
+  color: #8fa894;
+}
+
+.horses-heading {
+  align-items: center;
+  margin-top: 42px;
+}
+
+.selected-distance {
+  color: #c7b67d;
+  font-size: 11px;
+}
+
+.horse-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.horse-card {
+  position: relative;
+  min-height: 205px;
+  padding: 18px 15px 14px;
+  border: 1px solid #b9a96e44;
+  background: linear-gradient(150deg, #193a2f, #102820);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.horse-card:hover {
+  border-color: #d9c17e;
+  transform: translateY(-3px);
+}
+
+.horse-card.selected {
+  border: 2px solid #e3c97f;
+  background: linear-gradient(150deg, #345641, #172f25);
+  box-shadow: 0 0 0 3px #e3c97f22;
+}
+
+.horse-card.selected::after {
+  content: '本命';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 6px;
+  color: #1b3328;
+  background: #dfc681;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.horse-number {
+  color: #d4bb7b;
+  font: 22px 'DM Serif Display', serif;
+}
+
+.horse-avatar {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #f5e6be;
+  font-size: 21px;
+}
+
+.horse-card h3 {
+  clear: both;
+  margin: 17px 0 3px;
+  color: #f4e9c8;
+  font: 23px 'DM Serif Display', serif;
+}
+
+.nickname {
+  color: #a9c0ab;
+  font-size: 10px;
+}
+
+.horse-info {
+  margin-top: 15px;
+  color: #c0ceb8;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.horse-info strong {
+  color: #e1cc91;
+  font-weight: 700;
+}
+
+.race-button,
+.again-button {
+  display: block;
+  margin: 26px auto 0;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 2px;
+  color: #1b3427;
+  background: #dfc47c;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.race-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.race-button:not(:disabled):hover,
+.again-button:hover {
+  background: #f4dda0;
+  transform: translateY(-2px);
+}
+
+.race-button span {
+  margin-left: 16px;
+  font-size: 19px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.race-panel {
+  position: relative;
+  margin-top: 24px;
+}
+
+.race-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.race-header h2 {
+  margin: 8px 0 0;
+  font: 29px 'DM Serif Display', serif;
+}
+
+.race-message {
+  color: #bdd1bf;
+  font-size: 11px;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 420px;
+  padding: 0;
+  overflow: hidden;
+  border: 8px solid #675335;
+  background: radial-gradient(ellipse at center, #547b50 0 35%, #416747 36% 58%, #33533d 59% 100%);
+  box-shadow: inset 0 0 18px #0a1a0c;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  inset: 13% 10%;
+  border: 2px solid #d9c98e88;
+  border-radius: 50%;
+  box-shadow: 0 0 0 17px #24463155, 0 0 0 18px #dcc98c55,
+    0 0 0 34px #24463144, 0 0 0 35px #dcc98c55;
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 45deg, #ffffff08 0deg 2deg, transparent 2deg 9deg);
+  mask-image: radial-gradient(ellipse at center, transparent 0 34%, #000 35% 64%, transparent 65%);
+}
+
+.lane {
+  position: absolute;
+  z-index: 1;
+  height: auto;
+  padding: 0;
+  border: 1px dashed #d9c98e55;
+  border-radius: 50%;
+  background: transparent;
+  overflow: visible;
+}
+
+.runner {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: left 0.08s linear, top 0.08s linear;
+}
+
+.runner-emoji {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 32px;
+  border: 2px solid #e4c57c;
+  border-radius: 50% 55% 45% 50%;
+  font-size: 20px;
+  box-shadow: 0 3px 7px #142b1c99;
+}
+
+.runner-name {
+  padding: 3px 6px;
+  border-radius: 2px;
+  color: #f8edca;
+  background: #193425dd;
+  font-size: 9px;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow: 1px 1px 2px #1b3424;
+}
+
+.race-marker {
+  position: absolute;
+  z-index: 4;
+  color: #213c2a;
+  background: #e5d295;
+  padding: 4px 6px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow: 0 2px 5px #15261988;
+}
+
+.start-marker,
+.goal-marker {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.start-marker {
+  left: 3%;
+}
+
+.goal-marker {
+  left: 12%;
+  background: #f3e6bf;
+}
+
+.result-panel {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 23px;
+  border: 0;
+  text-align: center;
+  background: #10271ed9;
+  backdrop-filter: blur(3px);
+}
+
+.result-panel h2 {
+  margin: 5px 0;
+  color: #f1e1ad;
+  font: 34px 'DM Serif Display', serif;
+  text-shadow: 0 2px 12px #0a1b12;
+}
+
+.result-panel h2 span {
+  color: #d9c078;
+}
+
+.result-panel p:not(.eyebrow) {
+  color: #b8cdb9;
+  font-size: 12px;
+}
+
+.again-button {
+  margin-top: 13px;
+  padding: 11px 20px;
+}
+
+footer {
+  padding: 30px 0 0;
+  color: #91a694;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+footer span {
+  margin: 0 9px;
+  color: #ddc681;
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    width: calc(100% - 22px);
+    padding-top: 18px;
+  }
+
+  .hero {
+    padding: 42px 5px 32px;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+  }
+
+  .hero-badge {
+    gap: 8px;
+    padding: 13px;
+  }
+
+  .hero-badge strong {
+    font-size: 19px;
+  }
+
+  .setup-panel,
+  .race-panel {
+    padding: 18px 13px;
+  }
+
+  .venue-note {
+    flex-wrap: wrap;
+    gap: 5px 10px;
+  }
+
+  .venue-note small {
+    width: 100%;
+  }
+
+  .horse-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .horse-card {
+    min-height: 175px;
+  }
+
+  .horse-card h3 {
+    font-size: 20px;
+  }
+
+  .selected-distance {
+    font-size: 9px;
+  }
+
+  .race-header {
+    display: block;
+  }
+
+  .race-message {
+    margin-top: 12px;
+  }
+
+  .track {
+    height: 310px;
+  }
+
+  .track::before {
+    inset: 14% 9%;
+    box-shadow: 0 0 0 12px #24463155, 0 0 0 13px #dcc98c55,
+      0 0 0 25px #24463144, 0 0 0 26px #dcc98c55;
+  }
+
+  .runner-name {
+    display: none;
+  }
+
+  footer {
+    padding-top: 16px;
+    font-size: 7px;
+  }
+}
