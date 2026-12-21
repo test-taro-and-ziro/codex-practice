@@ -325,11 +325,7 @@ body::before {
 .race-message {
   color: #bdd1bf;
   font-size: 11px;
-  flex: 0 1 auto;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-top: 7px;
 }
 
 .track {
@@ -530,6 +526,13 @@ body::before {
   color: #d9c078;
 }
 
+.winner-name {
+  margin: -2px 0 8px;
+  color: #d9c078;
+  font: 34px 'DM Serif Display', serif;
+  text-shadow: 0 2px 12px #0a1b12;
+}
+
 .result-panel p:not(.eyebrow) {
   color: #b8cdb9;
   font-size: 12px;
@@ -611,7 +614,7 @@ footer span {
   }
 
   .race-message {
-    max-width: 43%;
+    margin-top: 7px;
   }
 
   .track {
