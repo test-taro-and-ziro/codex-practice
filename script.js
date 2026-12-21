@@ -51,9 +51,16 @@ const racePanel = document.getElementById('racePanel');
 const track = document.getElementById('track');
 const resultPanel = document.getElementById('resultPanel');
 const selectedDistanceElement = document.getElementById('selectedDistance');
+const liveRanking = document.getElementById('liveRanking');
 
 function pickRaceHorses() {
   return [...horsePool].sort(() => Math.random() - 0.5).slice(0, 6);
+}
+
+function prepareNextRace() {
+  selectedRaceMeters = raceDistances[Math.floor(Math.random() * raceDistances.length)];
+  selectedDistance = distanceNames[selectedRaceMeters];
+  selectedDistanceElement.textContent = `レース距離：${formatRaceDistance(selectedRaceMeters)}`;
 }
 
 function renderHorseCards() {
@@ -161,8 +168,16 @@ function rankingOf(progress) {
   return horses.map((horse, index) => ({ horse, index, progress: progress[index] })).sort((a, b) => b.progress - a.progress);
 }
 
+function updateLiveRanking(ranking) {
+  liveRanking.innerHTML = ranking.map((entry, index) => `
+    <div class="live-rank-item rank-${index + 1} ${index === 0 ? 'leader' : ''}">
+      <b>${index + 1}</b><span class="live-rank-icon" style="background:${entry.horse.color}">${entry.horse.emoji}</span><span>${entry.horse.name}</span>${entry.index === selectedHorse ? '<span class="prediction-mark">★</span>' : ''}
+    </div>`).join('');
+}
+
 function updateCommentary(progress, ratio, message) {
   const ranking = rankingOf(progress);
+  updateLiveRanking(ranking);
   const order = ranking.map(entry => entry.index).join(','); const previous = lastRanking.join(',');
   if (lastRanking.length && order !== previous) {
     orderChanges += 1;
@@ -218,8 +233,7 @@ function getStartingProgress(horse) {
 function runRace() {
   if (racing) return;
   celebrating = false; racing = true; lastRanking = []; lastPassAt = 0; orderChanges = 0; leadChanges = 0; leaderFinished = false; firstFinisher = null;
-  selectedRaceMeters = raceDistances[Math.floor(Math.random() * raceDistances.length)]; selectedDistance = distanceNames[selectedRaceMeters];
-  selectedDistanceElement.textContent = `レース距離：${formatRaceDistance(selectedRaceMeters)}`; startOffset = Math.random() * Math.PI * 2;
+  startOffset = Math.random() * Math.PI * 2;
   const targetLaps = selectedRaceMeters / venueLapMeters; goalOffset = startOffset + targetLaps * Math.PI * 2;
   document.getElementById('setupPanel').classList.add('hidden'); racePanel.classList.remove('hidden'); resultPanel.classList.add('hidden');
   document.getElementById('raceTitle').textContent = `レース距離：${formatRaceDistance(selectedRaceMeters)}`;
@@ -231,8 +245,9 @@ function runRace() {
     surge: 0.04 + Math.random() * 0.13
   }));
   // スタート時点でも脚質らしい隊列にする（逃げ→先行→差し→追込）。
-  const progress = horses.map(getStartingProgress); const totalTime = 12000 * targetLaps;
+  const progress = horses.map(getStartingProgress); const totalTime = 12000 * targetLaps / raceSpeedMultiplier;
   lanePositions = horses.map(getInitialLanePosition);
+  updateLiveRanking(rankingOf(progress));
   const message = document.getElementById('raceMessage'); raceButton.disabled = true; message.textContent = '出走準備中…'; track.classList.add('starting'); placeRunners(progress);
   startSequenceTimeout = window.setTimeout(() => {
     startSequenceTimeout = null; track.classList.remove('starting'); track.classList.add('started');
@@ -241,7 +256,7 @@ function runRace() {
       const elapsed = now - startTime; const delta = Math.min(40, now - previous); previous = now; const ratio = Math.min(1, elapsed / totalTime);
       horses.forEach((horse, index) => {
         progress[index] += paceFor(horse, ratio, elapsed, strengths[index], index, raceTraits[index])
-          * raceSpeedMultiplier * delta / totalTime * targetLaps;
+          * delta / totalTime * targetLaps;
       });
       updateLanePositions(progress, ratio);
       placeRunners(progress); updateCommentary(progress, ratio, message);
@@ -268,7 +283,11 @@ function finishRace(finishProgress) {
         ? '何度も順位が入れ替わる大接戦！最後に抜け出したのは ' + winnerHorse.name + '！'
         : `終盤の逆転劇！ ${winnerHorse.name} が最後に差し切りました！`;
   document.getElementById('raceMessage').textContent = finishComment;
-  document.getElementById('winnerName').textContent = horses[winner].name;
+  const winnerNameElement = document.getElementById('winnerName');
+  const hitMark = document.getElementById('hitMark');
+  winnerNameElement.textContent = horses[winner].name;
+  hitMark.classList.toggle('hidden', winner !== selectedHorse);
+  winnerNameElement.appendChild(hitMark);
   document.getElementById('resultText').textContent = finishComment;
   resultPanel.classList.remove('hidden'); celebrating = true; const celebrationStart = performance.now();
   const celebrate = now => { if (!celebrating) return; placeRunners(finishProgress.map(progress => progress + (now - celebrationStart) / 26000)); requestAnimationFrame(celebrate); };
@@ -279,7 +298,8 @@ raceButton.addEventListener('click', runRace);
 document.getElementById('againButton').addEventListener('click', () => {
   celebrating = false; if (startSequenceTimeout !== null) { window.clearTimeout(startSequenceTimeout); startSequenceTimeout = null; }
   racePanel.classList.add('hidden'); document.getElementById('setupPanel').classList.remove('hidden'); selectedHorse = null; horses = pickRaceHorses(); raceButton.disabled = true;
-  selectedDistanceElement.textContent = 'レース距離：ランダム'; renderHorseCards();
+  prepareNextRace(); renderHorseCards();
 });
 horses = pickRaceHorses();
+prepareNextRace();
 renderHorseCards();
