@@ -210,10 +210,10 @@ function runRace() {
   if (racing) return;
   celebrating = false; racing = true; lastRanking = []; lastPassAt = 0; orderChanges = 0; leadChanges = 0; leaderFinished = false; firstFinisher = null;
   selectedRaceMeters = raceDistances[Math.floor(Math.random() * raceDistances.length)]; selectedDistance = distanceNames[selectedRaceMeters];
-  selectedDistanceElement.textContent = `今回のレース距離：${formatRaceDistance(selectedRaceMeters)}`; startOffset = Math.random() * Math.PI * 2;
+  selectedDistanceElement.textContent = `レース距離：${formatRaceDistance(selectedRaceMeters)}`; startOffset = Math.random() * Math.PI * 2;
   const targetLaps = selectedRaceMeters / venueLapMeters; goalOffset = startOffset + targetLaps * Math.PI * 2;
   document.getElementById('setupPanel').classList.add('hidden'); racePanel.classList.remove('hidden'); resultPanel.classList.add('hidden');
-  document.getElementById('raceTitle').textContent = `今回のレース距離：${formatRaceDistance(selectedRaceMeters)}`;
+  document.getElementById('raceTitle').textContent = `レース距離：${formatRaceDistance(selectedRaceMeters)}`;
   buildTrack(); placeMarkers();
   const strengths = horses.map(getCourseStrength);
   const raceTraits = horses.map(() => ({

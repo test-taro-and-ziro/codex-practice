@@ -73,7 +73,11 @@ body::before {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 30px 22px 22px;
+  padding: 20px 22px 14px;
+}
+
+.hero .eyebrow {
+  margin: 0;
 }
 
 .eyebrow,
@@ -92,9 +96,10 @@ body::before {
 }
 
 .lead {
+  margin: 7px 0 0;
   color: #bfd0c2;
   font-size: 13px;
-  line-height: 2;
+  line-height: 1.7;
 }
 
 .hero-badge {
@@ -526,16 +531,17 @@ body::before {
   color: #d9c078;
 }
 
-.winner-name {
-  margin: -2px 0 8px;
-  color: #d9c078;
-  font: 34px 'DM Serif Display', serif;
-  text-shadow: 0 2px 12px #0a1b12;
-}
-
 .result-panel p:not(.eyebrow) {
   color: #b8cdb9;
   font-size: 12px;
+}
+
+.result-panel p.winner-name {
+  margin: -2px 0 8px;
+  color: #d9c078;
+  font-size: 46px;
+  line-height: 1.05;
+  text-shadow: 0 2px 12px #0a1b12;
 }
 
 .again-button {
@@ -563,7 +569,7 @@ footer span {
   }
 
   .hero {
-    padding: 24px 5px 18px;
+    padding: 18px 5px 12px;
   }
 
   .hero h1 {
