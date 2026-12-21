@@ -78,7 +78,7 @@ function renderHorseCards() {
 }
 
 function getCourseStrength(horse) {
-  const distanceBonus = horse.best === selectedDistance ? 1.11 : 0.97;
+  const distanceBonus = horse.best === selectedDistance ? 1.06 : 0.99;
   const styleBonus = selectedDistance === '短距離' && ['front', 'bigFront', 'pace'].includes(horse.strategy) ? 1.02
     : selectedDistance === '長距離' && ['closer', 'move', 'stalker'].includes(horse.strategy) ? 1.03 : 1;
   // 同じ脚質でも、当日の調子と能力には毎回ばらつきがある。
