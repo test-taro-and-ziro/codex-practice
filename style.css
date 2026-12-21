@@ -242,21 +242,25 @@ body::before {
   place-items: center;
   width: 42px;
   height: 42px;
+  border: 2px solid #f2d58b;
   border-radius: 50%;
   color: #f5e6be;
   font-size: 21px;
+  box-shadow: 0 2px 8px #07150fcc;
 }
 
 .horse-card h3 {
   clear: both;
   margin: 12px 0 3px;
   color: #f4e9c8;
-  font: 23px 'DM Serif Display', serif;
+  font: 16px 'DM Serif Display', serif;
 }
 
 .nickname {
+  display: block;
   color: #a9c0ab;
   font-size: 10px;
+  line-height: 1.3;
 }
 
 .horse-info {
@@ -513,7 +517,7 @@ body::before {
   align-items: center;
   justify-content: center;
   margin: 0;
-  padding: 23px;
+  padding: 14px;
   border: 0;
   text-align: center;
   background: #10271ed9;
@@ -521,7 +525,7 @@ body::before {
 }
 
 .result-panel h2 {
-  margin: 5px 0;
+  margin: 3px 0;
   color: #f1e1ad;
   font: 34px 'DM Serif Display', serif;
   text-shadow: 0 2px 12px #0a1b12;
@@ -534,10 +538,12 @@ body::before {
 .result-panel p:not(.eyebrow) {
   color: #b8cdb9;
   font-size: 12px;
+  line-height: 1.35;
+  margin: 6px 0;
 }
 
 .result-panel p.winner-name {
-  margin: -2px 0 8px;
+  margin: -2px 0 5px;
   color: #d9c078;
   font-size: 46px;
   line-height: 1.05;
@@ -545,8 +551,8 @@ body::before {
 }
 
 .again-button {
-  margin-top: 13px;
-  padding: 11px 20px;
+  margin-top: 8px;
+  padding: 9px 18px;
 }
 
 footer {
@@ -608,7 +614,7 @@ footer span {
   }
 
   .horse-card h3 {
-    font-size: 20px;
+    font-size: 14px;
   }
 
   .selected-distance {
@@ -635,6 +641,18 @@ footer span {
 
   .runner-name {
     display: none;
+  }
+
+  .result-panel {
+    padding: 10px 8px;
+  }
+
+  .result-panel h2 {
+    font-size: 28px;
+  }
+
+  .result-panel p.winner-name {
+    font-size: 34px;
   }
 
   footer {

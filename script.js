@@ -1,16 +1,16 @@
 const horsePool = [
-  { name: 'アカツキ', nick: '先頭を譲らない逃げ馬', style: '逃げ', strategy: 'front', color: '#b87143', emoji: '🐎', best: '短距離', plan: '最初から先頭を狙い、そのままゴールへ' },
-  { name: 'ミドリノカゼ', nick: '静かな差し脚', style: '差し', strategy: 'chaser', color: '#749275', emoji: '🐎', best: '中距離', plan: '中盤をキープし、タイミングを見て前へ' },
-  { name: 'シロクラウン', nick: '白銀の追い込み', style: '追込', strategy: 'closer', color: '#b8b7a1', emoji: '🐎', best: '長距離', plan: '後方で力をため、最後の直線で一気に抜く' },
-  { name: 'ブルーフレア', nick: '未知の先行策', style: '先行', strategy: 'pace', color: '#66879a', emoji: '🐎', best: '中距離', plan: '先頭前後をキープし、ゴール直前で前へ' },
-  { name: 'ハヤテノボル', nick: '大逃げの風雲児', style: '大逃げ', strategy: 'bigFront', color: '#a95f47', emoji: '🐎', best: '短距離', plan: '大きくリードを広げ、粘り込む' },
-  { name: 'ジザイノホシ', nick: '展開自在の万能馬', style: '自在', strategy: 'versatile', color: '#8b70a8', emoji: '🐎', best: '中距離', plan: '展開を見ながら最適な位置へ動く' },
-  { name: 'カゲシノビ', nick: '好位からの鋭い差し', style: '好位差し', strategy: 'positionChaser', color: '#c4875a', emoji: '🐎', best: '中距離', plan: '好位を保ち、直線で差し切る' },
-  { name: 'サクラマクリ', nick: '勝負どころのまくり屋', style: 'まくり', strategy: 'move', color: '#bd6e88', emoji: '🐎', best: '長距離', plan: '勝負どころで一気に順位を上げる' },
-  { name: 'ナガレボシ', nick: '流れに乗る追走型', style: '追走型', strategy: 'stalker', color: '#5d8e9b', emoji: '🐎', best: '長距離', plan: '前の馬についていき、終盤に伸びる' }
+  { name: 'アカツキ', nick: '先頭を走り続ける逃げ馬', style: '逃げ', strategy: 'front', color: '#d28b52', emoji: '🐎', best: '短距離' },
+  { name: 'ミドリノカゼ', nick: '中盤で脚をためる差し馬', style: '差し', strategy: 'chaser', color: '#91b798', emoji: '🐎', best: '中距離' },
+  { name: 'シロクラウン', nick: '白銀の追い込み', style: '追込', strategy: 'closer', color: '#d8d5bd', emoji: '🐎', best: '長距離' },
+  { name: 'ブルーフレア', nick: 'ゴール前で抜け出す先行馬', style: '先行', strategy: 'pace', color: '#83a9c3', emoji: '🐎', best: '中距離' },
+  { name: 'ハヤテノボル', nick: '序盤から逃げる風雲児', style: '大逃げ', strategy: 'bigFront', color: '#df8a61', emoji: '🐎', best: '短距離' },
+  { name: 'ジザイノホシ', nick: '展開自在の万能馬', style: '自在', strategy: 'versatile', color: '#ad91cb', emoji: '🐎', best: '中距離' },
+  { name: 'カゲシノビ', nick: '好位から直線で差す馬', style: '好位差し', strategy: 'positionChaser', color: '#e0a273', emoji: '🐎', best: '中距離' },
+  { name: 'サクラマクリ', nick: '中盤からまくる勝負師', style: 'まくり', strategy: 'move', color: '#da88a4', emoji: '🐎', best: '長距離' },
+  { name: 'ナガレボシ', nick: '終盤に伸びる追走型', style: '追走型', strategy: 'stalker', color: '#75b6c4', emoji: '🐎', best: '長距離' }
 ];
 
-const raceDistances = [1200, 2400, 3000];
+const raceDistances = [1000, 1200, 1600, 2000, 2400, 3000, 3300, 3600];
 const venueLapMeters = 1800;
 const raceSpeedMultiplier = 0.5;
 const trackBorder = 8;
@@ -18,7 +18,16 @@ const outerCourseInsetX = 18;
 const outerCourseInsetY = 6;
 const courseLaneStepY = 10;
 const formatRaceDistance = meters => `${meters.toLocaleString('ja-JP')}m`;
-const distanceNames = { 1200: '短距離', 2400: '中距離', 3000: '長距離' };
+const distanceNames = {
+  1000: '短距離',
+  1200: '短距離',
+  1600: '中距離',
+  2000: '中距離',
+  2400: '中距離',
+  3000: '長距離',
+  3300: '長距離',
+  3600: '長距離'
+};
 let selectedDistance = '短距離';
 let selectedRaceMeters = 1200;
 let selectedHorse = null;
@@ -53,7 +62,7 @@ function renderHorseCards() {
       <span class="horse-number">${String(index + 1).padStart(2, '0')}</span>
       <span class="horse-avatar" style="background:${horse.color}">${horse.emoji}</span>
       <h3>${horse.name}</h3><span class="nickname">${horse.nick}</span>
-      <div class="horse-info"><div><strong>脚質</strong>${horse.style}</div><div><strong>得意</strong>${horse.best}</div><div><strong>作戦</strong>${horse.plan}</div></div>
+      <div class="horse-info"><div><strong>脚質</strong>${horse.style}</div><div><strong>得意</strong>${horse.best}</div></div>
     </article>`).join('');
   document.querySelectorAll('.horse-card').forEach(card => card.addEventListener('click', () => {
     selectedHorse = Number(card.dataset.horse); renderHorseCards(); raceButton.disabled = false;
