@@ -183,12 +183,35 @@ body::before {
 
 .horses-heading {
   align-items: center;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 
 .selected-distance {
   color: #c7b67d;
   font-size: 11px;
+}
+
+ruby {
+  ruby-position: over;
+}
+
+ruby rt {
+  color: #d8c78e;
+  font-size: 0.52em;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.race-button ruby,
+.again-button ruby {
+  line-height: 1.8;
+}
+
+.race-button ruby rt,
+.again-button ruby rt {
+  color: #76572b;
+  font-size: 0.62em;
+  font-weight: 900;
 }
 
 .horse-cards {
@@ -349,7 +372,57 @@ body::before {
 }
 
 .live-ranking {
-  display: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.live-rank-item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  padding: 7px 8px;
+  color: #c2d4c3;
+  border: 1px solid #d5c59644;
+  background: #173428ee;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.live-rank-item b {
+  color: #d9bf7f;
+  font-size: 13px;
+}
+
+.live-rank-item span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-rank-item.leader {
+  color: #fff0bd;
+  border-color: #dfc47c99;
+}
+
+.live-rank-item.rank-1 {
+  background: linear-gradient(135deg, #4d4328ee, #71633eee);
+  border-color: #b29b5f99;
+  color: #f0e4b8;
+}
+
+.live-rank-item.rank-2 {
+  background: linear-gradient(135deg, #3f4549ee, #626a70ee);
+  border-color: #aab4bb88;
+  color: #e1e5e7;
+}
+
+.live-rank-item.rank-3 {
+  background: linear-gradient(135deg, #4f3528ee, #72503bee);
+  border-color: #b37b5e99;
+  color: #ead2c3;
 }
 
 .track.starting {
