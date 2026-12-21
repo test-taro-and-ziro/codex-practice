@@ -2,7 +2,7 @@ const horsePool = [
   { name: 'アカツキ', nick: '先頭を走り続ける逃げ馬', style: '逃げ', strategy: 'front', color: '#d28b52', emoji: '🐎', best: '短距離' },
   { name: 'ミドリノカゼ', nick: '中盤で脚をためる差し馬', style: '差し', strategy: 'chaser', color: '#91b798', emoji: '🐎', best: '中距離' },
   { name: 'シロクラウン', nick: '白銀の追い込み', style: '追込', strategy: 'closer', color: '#d8d5bd', emoji: '🐎', best: '長距離' },
-  { name: 'ブルーフレア', nick: 'ゴール前で抜け出す先行馬', style: '先行', strategy: 'pace', color: '#83a9c3', emoji: '🐎', best: '中距離' },
+  { name: 'ブルーフレア', nick: 'ゴール前で抜け出す先行馬', style: '先行', strategy: 'pace', color: '#83a9c3', emoji: '🐎', best: '短距離' },
   { name: 'ハヤテノボル', nick: '序盤から逃げる風雲児', style: '大逃げ', strategy: 'bigFront', color: '#df8a61', emoji: '🐎', best: '短距離' },
   { name: 'ジザイノホシ', nick: '展開自在の万能馬', style: '自在', strategy: 'versatile', color: '#ad91cb', emoji: '🐎', best: '中距離' },
   { name: 'カゲシノビ', nick: '好位から直線で差す馬', style: '好位差し', strategy: 'positionChaser', color: '#e0a273', emoji: '🐎', best: '中距離' },
@@ -10,7 +10,7 @@ const horsePool = [
   { name: 'ナガレボシ', nick: '終盤に伸びる追走型', style: '追走型', strategy: 'stalker', color: '#75b6c4', emoji: '🐎', best: '長距離' }
 ];
 
-const raceDistances = [1000, 1200, 1600, 2000, 2400, 3000, 3300, 3600];
+const raceDistances = [1000, 1200, 1600, 2000, 2200, 2400, 2800, 3200, 3600];
 const venueLapMeters = 1800;
 const raceSpeedMultiplier = 0.5;
 const trackBorder = 8;
@@ -23,9 +23,10 @@ const distanceNames = {
   1200: '短距離',
   1600: '中距離',
   2000: '中距離',
+  2200: '中距離',
   2400: '中距離',
-  3000: '長距離',
-  3300: '長距離',
+  2800: '長距離',
+  3200: '長距離',
   3600: '長距離'
 };
 let selectedDistance = '短距離';
@@ -78,7 +79,7 @@ function renderHorseCards() {
 
 function getCourseStrength(horse) {
   const distanceBonus = horse.best === selectedDistance ? 1.11 : 0.97;
-  const styleBonus = selectedDistance === '短距離' && ['front', 'bigFront'].includes(horse.strategy) ? 1.02
+  const styleBonus = selectedDistance === '短距離' && ['front', 'bigFront', 'pace'].includes(horse.strategy) ? 1.02
     : selectedDistance === '長距離' && ['closer', 'move', 'stalker'].includes(horse.strategy) ? 1.03 : 1;
   // 同じ脚質でも、当日の調子と能力には毎回ばらつきがある。
   return distanceBonus * styleBonus * (0.88 + Math.random() * 0.24);
@@ -91,6 +92,13 @@ function buildTrack() {
     ${horses.map((horse, index) => `<div class="runner" id="runner-${index}">
       <span class="runner-emoji" style="background:${horse.color}">${horse.emoji}</span><span class="runner-name">${horse.name}</span></div>`).join('')}`;
   track.appendChild(resultPanel); resultPanel.classList.add('hidden');
+}
+
+function getDistancePaceMultiplier(horse, ratio) {
+  if (selectedDistance !== '中距離') return 1;
+  if (horse.best === '短距離') return ratio < 0.5 ? 1.05 : ratio > 0.72 ? 0.86 : 0.97;
+  if (horse.best === '長距離') return ratio < 0.45 ? 0.91 : ratio > 0.75 ? 1.04 : 0.98;
+  return 1.03;
 }
 
 function getCoursePoint(angle, lane) {
@@ -202,18 +210,18 @@ function paceFor(horse, ratio, time, strength, index, traits) {
   const styleMultiplier = {
     front: ratio < 0.36 ? 1.15 : 1.02,
     bigFront: ratio < 0.45 ? 1.23 : ratio > 0.76 ? 0.91 : 1.01,
-    pace: ratio > 0.76 ? 1.16 : 1.03,
+    pace: ratio > 0.76 ? 1.20 : 1.03,
     versatile: ratio > 0.68 ? 1.17 : 1.02,
     positionChaser: ratio > 0.62 ? 1.16 : 1.02,
-    chaser: ratio < 0.3 ? 0.95 : ratio > 0.6 ? 1.12 : 1.04,
+    chaser: ratio < 0.3 ? 0.98 : ratio > 0.6 ? 1.15 : 1.08,
     stalker: ratio < 0.38 ? 0.97 : ratio > 0.68 ? 1.14 : 1.05,
     move: ratio < 0.45 ? 0.92 : ratio > 0.58 ? 1.2 : 1.04,
-    closer: ratio < 0.48 ? 0.82 : ratio > 0.66 ? 1.28 : 0.98
+    closer: ratio < 0.48 ? 0.82 : ratio > 0.66 ? 1.34 : 0.98
   }[horse.strategy];
   const rhythm = Math.sin(time / (460 + index * 70) + index * 1.8) * 0.035;
   const surge = ratio > 0.55 && Math.sin(time / 930 + index * 2.7) > 0.88 ? traits.surge : 0;
   const form = traits.form + (['closer', 'move', 'positionChaser'].includes(horse.strategy) && ratio > 0.58 ? traits.kick : 0);
-  return Math.max(0.72, (strength + form) * styleMultiplier + rhythm + surge);
+  return Math.max(0.72, (strength + form) * styleMultiplier * getDistancePaceMultiplier(horse, ratio) + rhythm + surge);
 }
 
 function getStartingProgress(horse) {
