@@ -802,10 +802,10 @@ footer span {
 
   .prediction-mark {
     margin-left: auto;
-    color: #f5d66e;
+    color: #ffd700;
     font-size: 14px;
     line-height: 1;
-    text-shadow: 0 0 5px #f5c84c99;
+    text-shadow: 0 0 5px #ffd70099;
   }
 
   .result-panel {
